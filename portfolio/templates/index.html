@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sreelekha Putta - Aspiring GenAI Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- BACKGROUND VIDEO - CLOUDINARY CDN -->
+    <video id="bg-video" autoplay muted loop playsinline preload="auto">
+        <source src="{{ bg_video }}" type="video/webm">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- NAVIGATION -->
+    <nav class="nav glass">
+        <h1>Sreelekha Putta</h1>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-content glass">
+            <h2 class="hero-title">Aspiring GenAI Engineer</h2>
+            <p class="hero-subtitle">Skilled in Prompt Engineering, LLMs, NLP & Deep Learning</p>
+            <a href="#projects" class="cta">View My Projects</a>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="projects">
+        <h2 class="section-title glass">Featured Projects</h2>
+        <div class="projects-grid">
+            {% for project in projects %}
+            <div class="project-card glass">
+                <h3>{{ project.name }}</h3>
+                <p>{{ project.desc }}</p>
+                <div class="skills">
+                    {% for skill in project.skills %}
+                    <span>{{ skill }}</span>
+                    {% endfor %}
+                </div>
+                <div class="project-links">
+                    <a href="{{ project.live }}" target="_blank" class="btn live">Live Demo</a>
+                    <video controls preload="metadata" class="demo-video" poster="">
+                        <source src="{{ project.video }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact">
+        <div class="contact-content glass">
+            <h2>Get In Touch</h2>
+            <p>Graduating May 2026 | Final Year B.Tech AI Student<br>Open to Internships & Entry-Level Roles</p>
+            <div class="contact-links">
+                <a href="mailto:sreelekhaputta2@gmail.com" class="contact-btn email">📧 Email</a>
+                <a href="https://www.linkedin.com/in/sreelekha-putta-61b22b262" target="_blank" class="contact-btn linkedin">💼 LinkedIn</a>
+                <a href="https://github.com/SreelekhaP" target="_blank" class="contact-btn github">🐱 GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
